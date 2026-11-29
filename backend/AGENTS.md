@@ -88,6 +88,21 @@ docker compose logs web
 ```bash
 docker compose down
 ```
+### docker run 单镜像部署（使用推送至DockerHub的公开镜像）
+
+```bash
+# 拉取并启动容器
+docker run -d -p 5050:5050 --rm --name patrol-backend rubin0928/patrol-sim-std:v1
+
+# 查看运行容器
+docker ps
+
+# 查看服务日志
+docker logs patrol-backend
+
+# 停止服务（容器会自动删除）
+docker stop patrol-backend
+```
 
 ## 5. 协作约束
 
@@ -95,4 +110,4 @@ docker compose down
 - 坐标、字段、枚举值修改前必须同步前端
 - 端口固定：后端监听 5050
 - Docker部署时服务绑定0.0.0.0，保证容器外部网络可访问
-- 版本更新推送前，执行docker compose down清理旧容器，避免旧镜像残留问题
+- 版本更新推送前清理旧容器：compose 部署执行`docker compose down`；docker run 部署执行`docker stop patrol-backend`，避免旧镜像残留问题
